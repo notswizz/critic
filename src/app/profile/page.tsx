@@ -34,6 +34,7 @@ export default function ProfilePage() {
         photoURL: data.photoURL,
         tokens: data.tokens || 0,
         totalVotes: data.totalVotes || 0,
+        consensusScore: data.consensusScore ?? 0.5,
         joinedAt: data.joinedAt instanceof Timestamp ? data.joinedAt.toDate() : new Date(),
       });
     }
@@ -85,8 +86,18 @@ export default function ProfilePage() {
         {/* Stats */}
         <div className="mt-4 flex gap-6">
           <div className="flex flex-col items-center">
+            <span className="text-2xl font-bold text-white">{profile?.tokens || 0}</span>
+            <span className="text-xs text-zinc-500">Tokens</span>
+          </div>
+          <div className="flex flex-col items-center">
             <span className="text-2xl font-bold text-white">{profile?.totalVotes || 0}</span>
             <span className="text-xs text-zinc-500">Voted</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="text-2xl font-bold text-white">
+              {((0.5 + (profile?.consensusScore ?? 0.5) * 2.5)).toFixed(1)}x
+            </span>
+            <span className="text-xs text-zinc-500">Earn Rate</span>
           </div>
         </div>
       </div>

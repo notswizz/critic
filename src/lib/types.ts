@@ -53,5 +53,6 @@ export interface UserProfile {
   photoURL: string;
   tokens: number;
   totalVotes: number;
+  consensusScore: number; // 0-1 how well user agrees with majority, drives earn rate
   joinedAt: Date;
 }
